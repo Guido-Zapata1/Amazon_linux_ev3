@@ -1,0 +1,47 @@
+{% extends 'transporte/base.html' %}
+
+{% block title %}Logística Andina | Inicio{% endblock %}
+
+{% block content %}
+
+    <header class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+        <h1 class="display-4 fw-bold text-primary">Panel de Control Operativo</h1>
+        <p class="fs-5 text-muted">
+            Bienvenido al Sistema de Gestión Interna de Logística Andina SpA.
+        </p>
+    </header>
+
+    <div class="row text-center">
+        <h2 class="text-muted mb-4 fs-4">Módulos de Gestión (CRUDs)</h2>
+        
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+            <a href="{% url 'aeronaves-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Aeronaves</a>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+            <a href="{% url 'vehiculos-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Vehículos</a>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+            <a href="{% url 'conductor-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Conductores</a>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+            <a href="{% url 'piloto-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Pilotos</a>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+            <a href="{% url 'cliente-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Clientes</a>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+            <a href="{% url 'ruta-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Rutas</a>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+            <a href="{% url 'carga-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Cargas</a>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6 mb-4">
+            <a href="{% url 'despacho-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Despachos</a>
+        </div>
+    </div>
+
+    <div class="row section-divider">
+        </div>
+
+{% endblock %}

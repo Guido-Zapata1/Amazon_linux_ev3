@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logística Andina SpA | Inicio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        :root {
+            --bs-primary: #003366;
+            --bs-primary-rgb: 0, 51, 102;
+            --bs-secondary: #FF9900;
+            --bs-light-gray: #f8f9fa;
+        }
+
+        /* --- Lógica de Sticky Footer --- */
+        html, body {
+            height: 100%;
+        }
+        body { 
+            background-color: var(--bs-light-gray); 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Alto mínimo de la ventana */
+        }
+        .main-container {
+            flex-grow: 1; /* El contenido principal crece */
+        }
+        /* --- Fin Sticky Footer --- */
+
+        .btn-dashboard {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 1.5rem 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn-dashboard:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+        }
+
+        .section-divider {
+            border-top: 1px solid #dee2e6;
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid container">
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}">Logística Andina SpA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}">Inicio</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Flota</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'aeronaves-crud' %}">Aeronaves</a></li>
+                            <li><a class="dropdown-item" href="{% url 'vehiculos-crud' %}">Vehículos</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Personal</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'conductor-crud' %}">Conductores</a></li>
+                            <li><a class="dropdown-item" href="{% url 'piloto-crud' %}">Pilotos</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Operaciones</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'cliente-crud' %}">Clientes</a></li>
+                            <li><a class="dropdown-item" href="{% url 'ruta-crud' %}">Rutas</a></li>
+                            <li><a class="dropdown-item" href="{% url 'carga-crud' %}">Cargas</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'despacho-crud' %}">Despachos</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <a href="/admin/" class="btn btn-outline-light me-2" target="_blank">Admin</a>
+            <a href="/api/swagger/" class="btn btn-outline-warning" target="_blank">API Docs (Swagger)</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4 main-container">
+
+        <header class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+            <h1 class="display-4 fw-bold text-primary">Panel de Control Operativo</h1>
+            <p class="fs-5 text-muted">
+                Bienvenido al Sistema de Gestión Interna de Logística Andina SpA.
+            </p>
+        </header>
+
+        <div class="row text-center">
+            <h2 class="text-muted mb-4 fs-4">Módulos de Gestión (CRUDs)</h2>
+            
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'aeronaves-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Aeronaves</a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'vehiculos-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Vehículos</a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'conductor-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Conductores</a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'piloto-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Pilotos</a>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'cliente-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Clientes</a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'ruta-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Rutas</a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'carga-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Cargas</a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="{% url 'despacho-crud' %}" class="btn btn-primary w-100 shadow-sm btn-dashboard">Gestión de Despachos</a>
+            </div>
+        </div>
+
+        <div class="row section-divider">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary">Quiénes Somos</h3>
+                        <p class="card-text">
+                            Somos Logística Andina SpA, una empresa chilena líder en soluciones de transporte y conectividad. Nuestra misión es unir cada rincón del territorio nacional con eficiencia, seguridad y un compromiso total con nuestros clientes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary">Qué Hacemos</h3>
+                        <p class="card-text">
+                            Movemos Chile. Gestionamos una flota diversa de vehículos terrestres y aeronaves para envíos urgentes, garantizando la integridad de cada carga y optimizando las rutas para cumplir con los plazos de nuestros clientes.
+                        </d>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary">Nuestra Historia</h3>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><strong>1995:</strong> Fundación en Valparaíso (Transporte portuario).</li>
+                            <li class="list-group-item"><strong>2005:</strong> Expansión al norte de Chile (Sector minero).</li>
+                            <li class="list-group-item"><strong>2015:</strong> Lanzamiento de la división aérea para zonas extremas.</li>
+                            <li class="list-group-item"><strong>2024:</strong> Implementación de este sistema digital.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><footer class="bg-dark text-white text-center p-4 mt-5">
+        <p class="mb-0">Logística Andina SpA &copy; 2025 -Guido Zapata y Martyn Mellado-TI3041- Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

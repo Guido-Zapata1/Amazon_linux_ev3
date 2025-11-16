@@ -1,0 +1,22 @@
+# Python
+*.pyc
+__pycache__/
+
+# Entorno virtual
+/env/
+/venv/
+
+# Base de datos local (si la usaras)
+*.sqlite3
+
+# Archivos de Sistema Operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de Editor
+.vscode/
+.idea/
+
+# ¡¡CRÍTICO!!
+# Archivo de variables de entorno (Contraseñas)
+.env
